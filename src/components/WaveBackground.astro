@@ -1,0 +1,111 @@
+<div class="waves" aria-hidden="true"><canvas data-waves></canvas></div>
+
+<style>
+  .waves {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: clamp(35rem, 64vw, 52rem);
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 55% 59%, #1c5946 0%, #0d2926 38%, transparent 74%);
+    mask-image: linear-gradient(#000 70%, transparent 100%);
+  }
+
+  canvas { display: block; width: 100%; height: 100%; }
+  @media (max-width: 640px) { canvas { mask-image: linear-gradient(transparent 29%, #000 61%); } }
+</style>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-waves]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-control]');
+  const context = canvas?.getContext('2d');
+  if (canvas && context && toggle) initWaves(canvas, context, toggle);
+
+  function initWaves(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D, toggle: HTMLButtonElement) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let width = 0;
+    let height = 0;
+    let time = 1.6;
+    let last = 0;
+    let frame = 0;
+    let manualPause: boolean | undefined;
+    let inView = true;
+    let gradient: CanvasGradient;
+
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      context.strokeStyle = gradient;
+      for (let line = 0; line < 36; line++) {
+        const depth = line / 35;
+        context.globalAlpha = .31 + depth * .56;
+        context.lineWidth = line % 8 === 0 ? 1.65 : .85;
+        context.beginPath();
+        for (let point = 0; point <= 108; point++) {
+          const progress = point / 108;
+          const left = Math.exp(-(((progress - .16) * 5.7) ** 2));
+          const right = Math.exp(-(((progress - .82) * 5.1) ** 2));
+          const wave = left * Math.sin(progress * 17 + depth * 3.8 - time * .7)
+            + right * Math.cos(progress * 15 - depth * 4.1 + time * .67);
+          const y = height * (.43 + depth * .30 + wave * (.066 + depth * .14) + .018 * Math.cos(progress * 8 + time));
+          if (point === 0) context.moveTo(0, y);
+          else context.lineTo(width * progress, y);
+        }
+        context.stroke();
+      }
+      context.globalAlpha = 1;
+    }
+
+    function resize() {
+      const bounds = canvas.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio, 1.6);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      context.scale(scale, scale);
+      gradient = context.createLinearGradient(0, height * .40, width, height * .64);
+      gradient.addColorStop(0, '#42a48d55');
+      gradient.addColorStop(.19, '#87ffd6c9');
+      gradient.addColorStop(.48, '#a7ffd989');
+      gradient.addColorStop(.73, '#68e2f4dc');
+      gradient.addColorStop(1, '#3f9ff755');
+      draw();
+    }
+
+    function tick(now: number) {
+      if (!last) last = now;
+      const elapsed = now - last;
+      if (elapsed >= 28) {
+        time += Math.min(elapsed, 64) / 1000;
+        last = now;
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = 0;
+      const paused = manualPause ?? preference.matches;
+      toggle.textContent = paused ? 'Animar fondo' : 'Pausar fondo';
+      if (!paused && inView && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      manualPause = !(manualPause ?? preference.matches);
+      sync();
+    });
+    preference.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  }
+</script>

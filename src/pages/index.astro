@@ -1,0 +1,190 @@
+---
+import '@fontsource-variable/archivo';
+import '../styles/global.css';
+import WaveBackground from '../components/WaveBackground.astro';
+
+const linkedIn = 'https://www.linkedin.com/in/edson-a%C3%B1awaya/';
+const title = 'Edson Añawaya Rios · Software Developer · +7 años de experiencia';
+const description = 'Software Developer en La Paz, Bolivia, especializado en back-end y arquitectura de sistemas. Trabajo con Node.js, TypeScript y AWS.';
+const projects = [
+  {
+    name: 'Yu-Gi-Oh! LAN',
+    url: 'https://yugioh.edson-a.dev/',
+    image: '/projects/yugioh.webp',
+    imageAlt: 'Pantalla de bienvenida de Yu-Gi-Oh! LAN',
+    description: 'Fan remake de YugiOh Power of Chaos, juego clasico gratis en web, con mejoras de multijugador, ligas, salas personalizadas. etc.',
+    latest: true,
+  },
+  {
+    name: 'Play',
+    url: 'https://play.edson-a.dev/',
+    image: '/projects/play.webp',
+    imageAlt: 'Biblioteca y controles del reproductor Play',
+    description: 'Moderno reproductor de musica de archivos locales.',
+  },
+  {
+    name: 'Play Factory',
+    url: 'https://play-factory.edson-a.dev/',
+    image: '/projects/play-factory.webp',
+    imageAlt: 'Convercion local de archivos de multiples formatos',
+    description: 'Convercion local de archivos de multiples formatos con FFmpeg.',
+  },
+  {
+    name: 'Time Zones',
+    url: 'https://time-zones.edson-a.dev/',
+    image: '/projects/time-zones.webp',
+    imageAlt: 'Conversor de Time Zones con horarios de varios países',
+    description: 'Consulta y compara distintas zonas horarias.',
+  },
+];
+
+const specialty = ['Node.js', 'TypeScript', 'JavaScript', 'AWS', 'Automatización'];
+const experience = [
+  {
+    period: 'Octubre 2023 – actualidad',
+    title: 'Back-end Developer',
+    organization: 'customerScoops',
+    description: 'Participo en la migración de una plataforma de experiencia del cliente desde un monolito hacia microservicios. Desarrollo funcionalidades con Node.js y TypeScript y gestiono infraestructura en AWS con CDK.',
+  },
+  {
+    period: 'Enero 2021 – septiembre 2023',
+    title: 'QA Automation · IBM (SoftLayer)',
+    organization: 'Contractor a través de Jalasoft',
+    description: 'Desarrollé y mantuve dos herramientas de consola en Go y Python para automatizar tareas de infraestructura. También construí un framework de pruebas automatizadas y fui mentor en programas de formación de Jalasoft.',
+  },
+  {
+    period: '2017 – 2020',
+    title: 'Back-end Developer',
+    organization: 'Patelecom',
+    description: 'Lideré equipos de desarrollo en proyectos con Node.js y AWS. Trabajé en un sistema que integraba llamadas de distintas redes y en el monitoreo y control remoto de un invernadero.',
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#061512" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body class="relative isolate">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <WaveBackground />
+    <div class="shell">
+      <header class="mast flex flex-wrap items-center justify-between gap-x-6 border-b border-line py-2" id="inicio">
+        <a class="inline-flex min-h-11 items-center text-lg font-extrabold tracking-tight" href="#inicio">edson-a.dev</a>
+        <nav aria-label="Navegación principal" class="flex flex-wrap gap-x-5 sm:gap-x-8">
+          <a class="nav-link" href="#proyectos">Proyectos</a>
+          <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+          <a class="nav-link" href={linkedIn}>LinkedIn</a>
+        </nav>
+      </header>
+      <main id="contenido">
+        <section class="intro relative text-center" aria-labelledby="nombre">
+          <p class="location font-mono text-accent">La Paz, Bolivia</p>
+          <h1 id="nombre" class="display font-extrabold">Edson <span class="max-sm:block">Añawaya Rios</span></h1>
+          <p class="lead mx-auto max-w-[48ch] text-muted">Software Developer especializado en back-end y arquitectura de sistemas. <strong class="font-semibold text-ink">+7 años de experiencia</strong> con Node.js, TypeScript y AWS.</p>
+        </section>
+        <section id="proyectos" class="projects" aria-labelledby="titulo-proyectos">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+            <h2 id="titulo-proyectos" class="section-title" data-scroll-reveal="left">Proyectos en línea</h2>
+            <button class="motion-control" data-motion-control type="button" hidden>Pausar fondo</button>
+          </div>
+          <ul class="project-grid grid grid-cols-1 gap-px min-[470px]:grid-cols-2 lg:grid-cols-4">
+            {projects.map((project, index) => (
+              <li class="min-w-0" data-scroll-reveal={index % 2 === 0 ? "left" : "right"}>
+                <a class="project flex h-full flex-col" href={project.url}>
+                  <div class="project-preview">
+                    <img src={project.image} alt={project.imageAlt} decoding="async" />
+                  </div>
+                  <div class="grow px-4 pt-4 pb-5 lg:px-5">
+                    {project.latest && <span class="recent">Proyecto más reciente</span>}
+                    <h3 class="text-xl leading-tight font-bold tracking-tight">{project.name}</h3>
+                    <p class="mt-1.5 text-sm leading-snug text-muted">{project.description}</p>
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section id="sobre-mi" class="profile grid gap-8 border-t border-line lg:grid-cols-[0.82fr_1.18fr]" aria-labelledby="titulo-perfil">
+          <div data-scroll-reveal="left">
+            <h2 class="section-title" id="titulo-perfil">Sobre mí</h2>
+            <p class="mt-5 max-w-[48ch] leading-relaxed text-muted">Tengo alrededor de siete años de experiencia en desarrollo back-end. Trabajo principalmente con Node.js, TypeScript y JavaScript. Me enfoco en diseñar sistemas de microservicios, gestionar infraestructura como código en AWS y automatizar procesos de desarrollo y operación.</p>
+            <ul class="skill-list mt-5 flex max-w-[26rem] flex-wrap gap-2" aria-label="Especialidades">
+              {specialty.map(skill => <li>{skill}</li>)}
+            </ul>
+            <dl class="mt-6 space-y-4">
+              <div><dt class="mb-1 text-sm font-bold">Experiencia adicional</dt><dd class="text-muted">Python y Go</dd></div>
+              <div><dt class="mb-1 text-sm font-bold">Certificación</dt><dd class="text-muted">AWS Certified Cloud Practitioner</dd></div>
+            </dl>
+            <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4" href={linkedIn}>Ver trayectoria en LinkedIn</a>
+          </div>
+          <div>
+            <div data-scroll-reveal="right">
+              <h3 class="text-2xl font-bold tracking-tight">Trayectoria</h3>
+              <p class="mt-2 max-w-[59ch] leading-relaxed text-muted">Empecé mi trayectoria profesional en 2017 con proyectos de IoT y telecomunicaciones. También trabajé más de dos años en automatización de pruebas y herramientas de infraestructura.</p>
+            </div>
+            <ol class="timeline mt-5">
+              {experience.map((item, index) => (
+                <li class="timeline-item" data-scroll-reveal={index % 2 === 0 ? "depth" : "right"}>
+                  <p class="timeline-period">{item.period}</p>
+                  <h4 class="mt-1 text-lg font-bold leading-tight">{item.title}</h4>
+                  <p class="mt-1 font-medium text-accent">{item.organization}</p>
+                  <p class="mt-1.5 max-w-[57ch] leading-relaxed text-muted">{item.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </main>
+      <footer class="flex min-h-18 flex-wrap items-center justify-between gap-x-6 border-t border-line text-sm text-muted">
+        <span>Edson Añawaya Rios <span aria-hidden="true">·</span> <time datetime="2026">2026</time></span>
+        <a class="inline-flex min-h-11 items-center hover:underline" href="#inicio">Volver al inicio</a>
+      </footer>
+    </div>
+    <script>
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        const sections = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
+        const reveal = (section: Element) => {
+          section.removeAttribute('data-reveal-pending');
+          observer.unobserve(section);
+        };
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) reveal(entry.target);
+          }
+        }, { rootMargin: '0px 0px -32px 0px' });
+
+        for (const section of sections) {
+          section.setAttribute('data-reveal-pending', '');
+          observer.observe(section);
+        }
+
+        document.addEventListener('focusin', event => {
+          if (!(event.target instanceof Element)) return;
+          const section = event.target.closest('[data-reveal-pending]');
+          if (section) reveal(section);
+        });
+
+        motion.addEventListener('change', event => {
+          if (event.matches) {
+            for (const section of sections) reveal(section);
+            observer.disconnect();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
