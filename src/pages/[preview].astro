@@ -1,0 +1,9 @@
+---
+const Landing = import.meta.env.DEV ? (await import('../astra/Landing.astro')).default : null;
+
+// Keep the original local preview URL working without publishing a duplicate page.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { preview: 'astra' } }] : [];
+}
+---
+{Landing && <Landing />}
